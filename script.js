@@ -1,5 +1,5 @@
 // CONFIGURATION 
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz2CjVUbGscUtE7D1Mp4iDoC8FQqYFyck-s2bhMCe_t66cQkaPXUEPO9mIA_-DT1oHw/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzoGRomr7YIaOp9wtdTu31Z9ukcloAL9AcfCvyGTTH_bdxj3K46Jm6jEfx0VAntsA/exec';
 const emts = ['Marwan Daou', 'Abdallah Azzam', 'Aya Hatoum', 'Issam Sayegh', 'Rayan Ghadban', 'Sabine Madi', 'David Nasseredine', 'Nizar Marouch', 'Nisreen Azzam', 'Suzanna Bou Khzam', 'Binan Abou Dergham', 'Samar Ajeeb', 'Imad Sayegh', 'Jawdat Maamar', 'Cesar Abdel Khalek', 'Lorena Abdel Khalek', 'Nourhanne Chehayeb', 'Cesar Obeid', 'Fouad Btadini', 'Pamela Hasrouty', 'Rony Bou Dakka', 'Sami Jaafar', 'Rayan Halimi', 'Rania Bou Rjeily', 'Hamad Abi Hana', 'Mireille Abdel Malak', 'Reem Fadi Jawhary', 'Lilian Jawhary', 'Rama Hassan', 'Joud Abi Hana', 'Lena Mhanna', 'Hadi Abilmona', 'Omar Mahmoud', 'Nagham Sayegh', 'Daniel Faysal', 'Amir Al Ali', 'Samih Barakat', 'Walid Hamzeh', 'Hassan Bou Hamdan', 'Daniel Nasseredine', 'Yasmine Bou Hamdan', 'Reem Adel Jawhary', 'Sayegh Sayegh', 'Joseph Feghali', 'Bassam Ghadban', 'Sara Sweid', 'Taymour Ghawi', 'Wael Fakih', 'Amir Kabalan', 'Sandra Al Kadi', 'Nur Mhanna', 'Majd Al Hakim', 'Ziad Abilmona', 'Dalia Al Achkar', 'Amir Moadad', 'Joelle Monzer', 'William Al Sayegh', 'Ramona Zeineddine', 'Rahme Hilal', 'Wissam Chaaban', 'Sara Azzam', 'Jad Al Moghrabi', 'Joelle Noureddine', 'Aseel Ghobar', 'Rony Massoud', 'Jana Mahmoud', 'Rawad Jaber', 'Aldo Tannous', 'Rami Bou Tarrieh', 'Amjad Jaber', 'Taha Mabrouk', 'Tania Al Ahmadieh', 'Taleen Ghida', 'Amira Abi Dergham', 'Yasmina Azzam', 'Iyad Hatoum', 'Daniel Al Ghadban', 'Lilian Sarrayeddine', 'Natalie Alameddine', 'Nada Al Sayegh', 'Inas Bou Mjahed', 'Aya Shehayeb', 'Anji Abdel Khalek', 'Rami Riman', 'Jad Marroush', 'Ossama Al Sayegh', 'Rasha Tarabay', 'Karam Fayyad', 'Adonis Chaaban', 'Amer Al Kamand', 'Daniel Al Banna', 'Melissa Halime', 'Salah Radwan', 'Imad Al Awar', 'Lara Al Hakim', 'Nadine Kontar', 'Tiama Sariedeen', 'Majeed Al Danaf', 'Taimour Bouezzldine', 'Daniel Mhanna', 'Rawad Bou Tarieh', 'Alaa Nasseraldeen', 'Kareem Bou Saeed', 'Lea Abdel Khalek', 'Riham El Timani', 'Yamin Najim', 'Rana Abou Jaber', 'Rami Daou', 'Amjad Marrouch', 'Sacha Moukhaiber', 'Reine Jurdi', 'Bahaa Bou Ghader', 'Nadim Adnan', 'Tia Al Ghoush', 'Oussama Radwan', 'Karam Tarabay', 'Bilal Zahr', 'Ehab Abi Rafeh', 'Rida Abi Hana', 'Karam Adnan 1', 'Diana Abdelkhalek', 'Yasmine Al Banna', 'Sarjoon Chehayeb', 'Samah Sobh', 'Sara Shmeit', 'Massa Abdelkhalek', 'Bahaaedine Al Banna', 'Karim Gharzeddine', 'Alaa Abdelkhalek', 'Arwa Chehayeb', 'Vanessa Rayes', 'Salman Abi Jomaa', 'Majd Al Awar', 'Sabine Abou Ammar', 'Tatiana Sayegh', 'Jana Hilal', 'Adam Abo Brahim', 'Maher Sayegh', 'Lea Hdaife', 'Aline Nassreddine', 'Tatiana Kontar', 'Nassim Jurdy', 'Roy Abi Farraj', 'Rami Slika', 'Mira Slika', 'Wissam Abdelkhalek', 'Raghed Bashnak', 'Rinad Abo Karroum', 'Jad Makarem', 'Amjad Mkhaiber', 'Karam Adnan', 'Maya Diab', 'Leen Marroush'];
 const cars = ['Ambulance 676', 'Ambulance 677', 'Ambulance 678', 'Ambulance 679', 'Ambulance 680', 'Ambulance 640', 'Ambulance 645'];
 const shifts = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -62,7 +62,7 @@ const pages = {
         // SECTION: Splinting
         { type: 'section', name: 'Splinting' },
         { name: 'Pelvic Belt', type: 'checkbox', required: '1', displayRequired: '1' },
-        { name: 'KTD', type: 'checkbox', required: '1', displayRequired: '1' },
+        { name: 'KTD', type: 'dropdown', required: '1', displayRequired: '1', tag: 'KTD', tagBefore: true, options: ['5 (without the boots piece)', '6'] },
         { name: 'Ducting Tape', type: 'slider', required: '50', displayRequired: '50% at least', min: 0, max: 100, step: 5 },
 
         // SECTION: Bandages
@@ -71,7 +71,7 @@ const pages = {
         { name: 'Elastic Bandage Medium', quantity: true, required: '5', displayRequired: '5' },
         { name: 'Elastic Bandage Large', quantity: true, required: '5', displayRequired: '5' },
         { name: 'Compressive Bandage', quantity: true, required: '5', displayRequired: '5' },
-        { name: 'Triangular Bandage', quantity: true, required: '5', displayRequired: '5' },
+        { name: 'Triangular Bandage', quantity: true, required: '3', displayRequired: '3' },
         { name: 'Band Aids', quantity: true, required: '10', displayRequired: '10' },
 
         // SECTION: Other
@@ -116,13 +116,16 @@ const pages = {
         { name: 'Cervical Collar Adult', quantity: true, required: '2', displayRequired: '2' },
         { name: 'Cervical Collar Pediatric', quantity: true, required: '2', displayRequired: '2' },
 
-        // SECTION: Under the Long Bench
-        { type: 'section', name: 'Under the Long Bench' },
-        { name: 'Disposable Blanket', quantity: true, required: '3', displayRequired: '3' },
-        { name: 'Regular Blanket', quantity: true, required: '2', displayRequired: '2' },
+        // SECTION: Toileting Aids
+        { type: 'section', name: 'Toileting Aids' },
         { name: 'Male Urinal', type: 'checkbox', required: '1', displayRequired: '1' },
         { name: 'Female Urinal', type: 'checkbox', required: '1', displayRequired: '1' },
         { name: 'Bed Pan', type: 'checkbox', required: '1', displayRequired: '1' },
+
+        // SECTION: Compartments
+        { type: 'section', name: 'Compartments' },
+        { name: 'Disposable Blanket', quantity: true, required: '3', displayRequired: '3' },
+        { name: 'Regular Blanket', quantity: true, required: '2', displayRequired: '2' },
         { name: 'Serum', type: 'checkbox', required: '1', displayRequired: '1' },
         { name: 'Blue Pad', quantity: true, required: '3', displayRequired: '3' },
         { name: 'Body Bag', quantity: true, required: '2', displayRequired: '2' },
@@ -137,19 +140,26 @@ const pages = {
         { name: 'AED Patches', quantity: true, required: '2', displayRequired: '2' },
         { name: 'CPR Board', type: 'checkbox', required: '1', displayRequired: '1' },
 
-        // SECTION: Protection
-        { type: 'section', name: 'Protection' },
-        { name: 'Small or Medium Gloves - Required 1 (Rear)', type: 'checkbox', required: '1', displayRequired: '1' },
-        { name: 'Large or X-Large Gloves (Rear)', type: 'slider', required: '50', displayRequired: '50% at least', min: 0, max: 100, step: 5 },
-        { name: 'Large or X-Large Gloves (Front)', type: 'slider', required: '50', displayRequired: '50% at least', min: 0, max: 100, step: 5 },
+        // SECTION: Basic PPE
+        { type: 'section', name: 'Basic PPE' },
+        { name: 'Small or Medium Gloves - Required 1 (Rear)', type: 'dropdown', required: '1', displayRequired: '1', tag: 'Rear', options: ['Gloves Small', 'Gloves Medium'] },
+        { name: 'Large or X-Large Gloves (Rear)', type: 'dropdown', required: '1', displayRequired: '1', tag: 'Rear', options: ['Gloves Large', 'Gloves X-Large'] },
+        { name: 'Large or X-Large Gloves (Front)', type: 'dropdown', required: '1', displayRequired: '1', tag: 'Front', options: ['Gloves Large', 'Gloves X-Large'] },
         { name: 'Surgical Face Mask (Front)', type: 'slider', required: '50', displayRequired: '50% at least', min: 0, max: 100, step: 5 },
-        { name: 'Surgical Mask', quantity: true, required: '1', displayRequired: '1 box' },
-        { name: 'KN95 Mask', quantity: true, required: '12', displayRequired: '12' },
-        { name: 'Goggles / Face Shields', quantity: true, required: '12', displayRequired: '12' },
-        { name: 'Gown', quantity: true, required: '12', displayRequired: '12' },
-        { name: 'High Nitrile Gloves', quantity: true, required: '24', displayRequired: '12 pairs' },
-        { name: 'Advanced PPE Kit', quantity: true, required: '2', displayRequired: '2' },
-        { name: 'Extra N95 Masks', quantity: true, required: '12', displayRequired: '12' },
+        { name: 'Surgical Face Mask (Rear)', type: 'slider', required: '50', displayRequired: '50% at least', min: 0, max: 100, step: 5 },
+
+        // SECTION: Intermediate PPE
+        { type: 'section', name: 'Intermediate PPE' },
+        { name: 'Gown', quantity: true, required: '8', displayRequired: '8' },
+        { name: 'N95 Mask', quantity: true, required: '8', displayRequired: '8' },
+        { name: 'High Nitrile Gloves', quantity: true, required: '16', displayRequired: '16' },
+        { name: 'Face Shields', quantity: true, required: '8', displayRequired: '8' },
+
+        // SECTION: Advanced PPE
+        { type: 'section', name: 'Advanced PPE' },
+        { name: 'Coveralls', quantity: true, required: '3', displayRequired: '3' },
+        { name: 'Goggles', quantity: true, required: '3', displayRequired: '3' },
+        { name: 'KN95 Mask', quantity: true, required: '3', displayRequired: '3' },
 
         // SECTION: Disinfection
         { type: 'section', name: 'Disinfection' },
@@ -177,9 +187,9 @@ const noInfoItems = new Set([
     'Disposable Blanket', 'Regular Blanket', 'Disclaimer Report (Front)',
     'AED Patches', 'Ducting Tape', 'Hand Sanitizer (Front)',
     'Small or Medium Gloves - Required 1 (Rear)', 'Large or X-Large Gloves (Rear)',
-    'Large or X-Large Gloves (Front)', 'Surgical Face Mask (Front)',
-    'Surgical Mask', 'KN95 Mask', 'Goggles / Face Shields', 'Gown',
-    'High Nitrile Gloves', 'Advanced PPE Kit', 'Extra N95 Masks'
+    'Large or X-Large Gloves (Front)', 'Surgical Face Mask (Front)', 'Surgical Face Mask (Rear)',
+    'KN95 Mask', 'Goggles', 'Gown',
+    'High Nitrile Gloves', 'Coveralls', 'N95 Mask', 'Face Shields'
 ]);
 
 // Default "how to properly check this item" text, shown in the info modal.
@@ -522,8 +532,7 @@ function renderTransportRow(container) {
         checkbox.addEventListener('change', saveRow);
         select.addEventListener('change', saveRow);
         div.addEventListener('click', (e) => {
-            if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT' ||
-                e.target.tagName === 'INPUT') return;
+            if (e.target.closest?.('input, select, button')) return;
             checkbox.checked = !checkbox.checked;
             saveRow();
         });
@@ -565,8 +574,7 @@ function renderTransportRow(container) {
     checkbox.addEventListener('change', saveRow);
     select.addEventListener('change', saveRow);
     div.addEventListener('click', (e) => {
-        if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT' ||
-            e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+        if (e.target.closest?.('input, select, button')) return;
         checkbox.checked = !checkbox.checked;
         saveRow();
     });
@@ -775,7 +783,28 @@ function renderPage(pageName) {
                     <span class="required">Required: ${item.displayRequired || item.required}</span>
                 `;
 
-                if (item.quantity && item.type === 'checkbox') {
+                if (item.type === 'dropdown') {
+                    const selectedVal = saved.value || '';
+                    const tagHTML = item.tag
+                        ? `<span class="item-tag">${item.tag}</span>`
+                        : '';
+                    const tagBeforeHTML = item.tagBefore ? tagHTML : '';
+                    const tagAfterHTML = item.tagBefore ? '' : tagHTML;
+                    inputHTML = `
+                        <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+                            <input type="checkbox" id="${key}" ${isChecked ? 'checked' : ''}>
+                            ${tagBeforeHTML}
+                            <select class="dropdown-select" ${!isChecked ? 'disabled' : ''}>
+                                ${item.options.map(opt => `
+                                    <option value="${opt}" ${selectedVal === opt ? 'selected' : ''}>${opt}</option>
+                                `).join('')}
+                            </select>
+                            ${tagAfterHTML}
+                        </div>
+                        <span class="required">Required: ${item.displayRequired || item.required}</span>
+                    `;
+                }
+                else if (item.quantity && item.type === 'checkbox') {
                     inputHTML += `
                         <input type="number" class="input-quantity" 
                                placeholder="Qty" value="${qty}" min="0" step="1"
@@ -850,13 +879,14 @@ function setupItemEvents(div, item, key) {
     const slider = div.querySelector('.input-slider');
     const sliderValueEl = div.querySelector('.slider-value');
     const valueInput = div.querySelector('.input-value');
+    const dropdownSelect = div.querySelector('.dropdown-select');
 
     // Make entire item clickable (except inputs)
     div.style.cursor = 'pointer';
     div.addEventListener('click', function (e) {
-        if (e.target.type === 'checkbox' || e.target.type === 'range' ||
-            e.target.type === 'number' || e.target.tagName === 'INPUT' ||
-            e.target.tagName === 'BUTTON') return;
+        // Never toggle the checkbox when interacting with a form control or
+        // one of its options (selecting a dropdown value used to uncheck it).
+        if (e.target.closest?.('input, select, button')) return;
         checkbox.checked = !checkbox.checked;
         checkbox.dispatchEvent(new Event('change'));
     });
@@ -873,6 +903,12 @@ function setupItemEvents(div, item, key) {
     // Quantity input
     if (quantityInput) {
         quantityInput.addEventListener('input', () => saveItem(key, div));
+    }
+
+    // Dropdown select events
+    if (dropdownSelect) {
+        dropdownSelect.addEventListener('click', e => e.stopPropagation());
+        dropdownSelect.addEventListener('change', () => saveItem(key, div));
     }
 
     // Slider events
@@ -896,12 +932,14 @@ function toggleInputs(div, item) {
     const slider = div.querySelector('.input-slider');
     const valueInput = div.querySelector('.input-value');
     const sliderValueEl = div.querySelector('.slider-value');
+    const dropdownSelect = div.querySelector('.dropdown-select');
 
     const isChecked = checkbox.checked;
 
     if (quantityInput) quantityInput.disabled = !isChecked;
     if (valueInput) valueInput.disabled = !isChecked;
     if (slider) slider.disabled = !isChecked;
+    if (dropdownSelect) dropdownSelect.disabled = !isChecked;
     if (sliderValueEl) {
         sliderValueEl.className = `slider-value ${!isChecked ? 'disabled' : ''}`;
     }
@@ -913,6 +951,7 @@ function saveItem(key, div) {
     const quantityInput = div.querySelector('.input-quantity');
     const slider = div.querySelector('.input-slider');
     const valueInput = div.querySelector('.input-value');
+    const dropdownSelect = div.querySelector('.dropdown-select');
 
     const dashIndex = key.indexOf('-');
     const pageName = key.substring(0, dashIndex);
@@ -928,6 +967,12 @@ function saveItem(key, div) {
     } else if (slider) {
         finalQuantity = slider.value;
         finalValue = slider.value;
+    } else if (dropdownSelect) {
+        // Dropdown items: the selected text is what gets written to the sheet.
+        if (checkbox && checkbox.checked) {
+            finalQuantity = dropdownSelect.value || '1';
+            finalValue = dropdownSelect.value || '';
+        }
     } else if (item?.required?.includes('%')) {
         finalQuantity = valueInput?.value || '0';
         finalValue = finalQuantity;
@@ -1253,6 +1298,9 @@ function showRestock() {
                     targetQty = "100"; // Always restock to 100% even if required is 50%
                 } else if (isPsi) {
                     targetQty = "2000";
+                } else if (item.type === 'dropdown') {
+                    // Keep the selected/available size text for the sheet.
+                    targetQty = (item.options && item.options[0]) ? item.options[0] : requiredNum.toString();
                 } else {
                     targetQty = requiredNum.toString();
                 }

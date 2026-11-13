@@ -120,6 +120,33 @@ header h1 {
   cursor: pointer;
 }
 
+/* Dropdown items (e.g. glove sizes) - same card style as the transport select */
+.dropdown-select {
+  flex: 1;
+  max-width: 240px;
+  padding: 8px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 20px;
+  background: white;
+  font-size: 16px;
+  min-width: 180px;
+  cursor: pointer;
+}
+
+.dropdown-select:disabled {
+  opacity: 0.5;
+  background: #f7f9fc;
+  cursor: not-allowed;
+}
+
+/* Tag shown next to a dropdown */
+.item-tag {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
 .item label {
   flex: 1;
   font-weight: 600;

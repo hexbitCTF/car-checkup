@@ -140,7 +140,7 @@ function doPost(e) {
       'Elastic Bandage Medium': '5',
       'Elastic Bandage Large': '5',
       'Compressive Bandage': '5',
-      'Triangular Bandage': '5',
+      'Triangular Bandage': '3',
       'Band Aids': '10',
       'Sterile Gauze (Set of 5)': '5',
       'Ice Bag': '2',
@@ -169,20 +169,22 @@ function doPost(e) {
       'Oxygen Spare Bottle Small': '1',
       'Electrical Suction': '1',
       'AED': '1',
+      'Razor': '1',
       'AED Battery Level': '100%',
       'AED Patches': '2',
       'CPR Board': '1',
-      'Nitrile Gloves Small (Rear)': '50% at least',
-      'Nitrile Gloves Medium (Rear)': '50% at least',
-      'Nitrile Gloves Large (Rear)': '50% at least',
-      'Nitrile Gloves Large (Front)': '50% at least',
+      'Small or Medium Gloves - Required 1 (Rear)': '1',
+      'Large or X-Large Gloves (Rear)': '1',
+      'Large or X-Large Gloves (Front)': '1',
       'Surgical Face Mask (Front)': '50% at least',
-      'Intermediate PPE Kit (for 4 EMTs)': '3',
-      'Intermediate Plus Coverall Medium': '1',
-      'Intermediate Plus Coverall Large': '1',
-      'Intermediate Plus Coverall X-Large': '1',
-      'Protective Glasses or Goggles': '4',
-      'N95 Face Mask': '4',
+      'Surgical Face Mask (Rear)': '50% at least',
+      'Gown': '8',
+      'N95 Mask': '8',
+      'High Nitrile Gloves': '16',
+      'Face Shields': '8',
+      'Coveralls': '3',
+      'Goggles': '3',
+      'KN95 Mask': '3',
       'Trash Bags Large': '5',
       'Descosept or Cleanisept Spray Bottle': '1',
       'Paper Towels': '1',
@@ -278,22 +280,23 @@ function doPost(e) {
       {page: 'Ambulance Equipment', item: 'Suction Tubes'},
       {page: 'Ambulance Equipment', item: 'Suction Connector'},
       {page: 'Ambulance Equipment', item: 'AED'},
+      {page: 'Ambulance Equipment', item: 'Razor'},
       {page: 'Ambulance Equipment', item: 'AED Battery Level'},
       {page: 'Ambulance Equipment', item: 'AED Patches'},
       {page: 'Ambulance Equipment', item: 'CPR Board'},
-      {page: 'Ambulance Equipment', item: 'Nitrile Gloves Small (Rear)'},
-      {page: 'Ambulance Equipment', item: 'Nitrile Gloves Medium (Rear)'},
-      {page: 'Ambulance Equipment', item: 'Nitrile Gloves Large (Rear)'},
-      {page: 'Ambulance Equipment', item: 'Nitrile Gloves Large (Front)'},
+      {page: 'Ambulance Equipment', item: 'Small or Medium Gloves - Required 1 (Rear)'},
+      {page: 'Ambulance Equipment', item: 'Large or X-Large Gloves (Rear)'},
+      {page: 'Ambulance Equipment', item: 'Large or X-Large Gloves (Front)'},
       {page: 'Ambulance Equipment', item: 'Surgical Face Mask (Front)'},
-      {page: 'Ambulance Equipment', item: 'Intermediate PPE Kit (for 4 EMTs)'},
-      {page: 'Ambulance Equipment', item: 'Intermediate Plus Coverall Medium'},
-      {page: 'Ambulance Equipment', item: 'Intermediate Plus Coverall Large'},
-      {page: 'Ambulance Equipment', item: 'Intermediate Plus Coverall X-Large'},
-      {page: 'Ambulance Equipment', item: 'Protective Glasses or Goggles'},
-      {page: 'Ambulance Equipment', item: 'N95 Face Mask'},
+      {page: 'Ambulance Equipment', item: 'Surgical Face Mask (Rear)'},
+      {page: 'Ambulance Equipment', item: 'Gown'},
+      {page: 'Ambulance Equipment', item: 'N95 Mask'},
+      {page: 'Ambulance Equipment', item: 'High Nitrile Gloves'},
+      {page: 'Ambulance Equipment', item: 'Face Shields'},
+      {page: 'Ambulance Equipment', item: 'Coveralls'},
+      {page: 'Ambulance Equipment', item: 'Goggles'},
+      {page: 'Ambulance Equipment', item: 'KN95 Mask'},
       {page: 'Ambulance Equipment', item: 'Trash Bags Large'},
-      {page: 'Ambulance Equipment', item: 'Trash Bags Small'},
       {page: 'Ambulance Equipment', item: 'Descosept or Cleanisept Spray Bottle'},
       {page: 'Ambulance Equipment', item: 'Paper Towels'},
       {page: 'Ambulance Equipment', item: 'Hand Sanitizer (Front)'},
@@ -363,11 +366,12 @@ function doPost(e) {
       // --- 2. GET FINAL DATA ---
       let finNum = initNum;
       let finIsChecked = false;
+      let finQtyRaw = initQtyRaw;
 
       if (finalRow) {
         finIsChecked = finalRow.checked === true || finalRow.checked === "true";
-        let finalValRaw = finalRow.quantity ?? finalRow.psi_value ?? (finIsChecked ? "1" : "0");
-        finNum = getNumericValue(finalValRaw);
+        finQtyRaw = finalRow.quantity ?? finalRow.psi_value ?? (finIsChecked ? "1" : "0");
+        finNum = getNumericValue(finQtyRaw);
       }
 
       // --- 3. FINAL LOGIC ---
@@ -389,8 +393,17 @@ function doPost(e) {
       }
 
       // --- 4. FORMAT DISPLAY ---
+      // Dropdown items (e.g. glove sizes) store text, not numbers - write the
+      // selected value to the sheet exactly as chosen.
+      const isTextValue = (val) => {
+        const s = String(val == null ? '' : val).trim();
+        return s !== '' && isNaN(Number(s));
+      };
+
       let displayInit = initNum.toString() + (isPsi ? ' psi' : isPercent ? '%' : '');
       let displayFin = finNum.toString() + (isPsi ? ' psi' : isPercent ? '%' : '');
+      if (isTextValue(initQtyRaw)) displayInit = String(initQtyRaw);
+      if (isTextValue(finQtyRaw)) displayFin = String(finQtyRaw);
 
       finalRows.push([
         startTime,
@@ -542,6 +555,8 @@ function autoSizeColumns(sheet) {
   for (let c = 0; c < widths.length; c++) {
     sheet.setColumnWidth(c + 1, widths[c]);
   }
+  // Keep Start/End columns in the same date + 24-hour format (also fixes older rows).
+  sheet.getRange('A:B').setNumberFormat('yyyy-mm-dd HH:mm');
   // No wrapping: every cell stays single-line, rows keep default height.
   // Center every cell horizontally and vertically (applies to the whole sheet,
   // so older rows get fixed too).
@@ -592,7 +607,7 @@ function doGet(e) {
     const ss = getSpreadsheet();
     autoSizeColumns(ss.getSheets()[0]);
     return ContentService.createTextOutput(
-      'DEPLOYMENT OK ✅ | VERSION: 5 (car-checkup: widths on old tables) | Spreadsheet ID: ' + ss.getId() +
+      'DEPLOYMENT OK ✅ | VERSION: 8 (24-hour Start/End times) | Spreadsheet ID: ' + ss.getId() +
       ' | First sheet: ' + ss.getSheets()[0].getName() +
       ' | Rows: ' + ss.getSheets()[0].getLastRow()
     );
