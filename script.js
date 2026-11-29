@@ -1,8 +1,8 @@
 // CONFIGURATION 
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzoGRomr7YIaOp9wtdTu31Z9ukcloAL9AcfCvyGTTH_bdxj3K46Jm6jEfx0VAntsA/exec';
-const emts = ['Marwan Daou', 'Abdallah Azzam', 'Aya Hatoum', 'Issam Sayegh', 'Rayan Ghadban', 'Sabine Madi', 'David Nasseredine', 'Nizar Marouch', 'Nisreen Azzam', 'Suzanna Bou Khzam', 'Binan Abou Dergham', 'Samar Ajeeb', 'Imad Sayegh', 'Jawdat Maamar', 'Cesar Abdel Khalek', 'Lorena Abdel Khalek', 'Nourhanne Chehayeb', 'Cesar Obeid', 'Fouad Btadini', 'Pamela Hasrouty', 'Rony Bou Dakka', 'Sami Jaafar', 'Rayan Halimi', 'Rania Bou Rjeily', 'Hamad Abi Hana', 'Mireille Abdel Malak', 'Reem Fadi Jawhary', 'Lilian Jawhary', 'Rama Hassan', 'Joud Abi Hana', 'Lena Mhanna', 'Hadi Abilmona', 'Omar Mahmoud', 'Nagham Sayegh', 'Daniel Faysal', 'Amir Al Ali', 'Samih Barakat', 'Walid Hamzeh', 'Hassan Bou Hamdan', 'Daniel Nasseredine', 'Yasmine Bou Hamdan', 'Reem Adel Jawhary', 'Sayegh Sayegh', 'Joseph Feghali', 'Bassam Ghadban', 'Sara Sweid', 'Taymour Ghawi', 'Wael Fakih', 'Amir Kabalan', 'Sandra Al Kadi', 'Nur Mhanna', 'Majd Al Hakim', 'Ziad Abilmona', 'Dalia Al Achkar', 'Amir Moadad', 'Joelle Monzer', 'William Al Sayegh', 'Ramona Zeineddine', 'Rahme Hilal', 'Wissam Chaaban', 'Sara Azzam', 'Jad Al Moghrabi', 'Joelle Noureddine', 'Aseel Ghobar', 'Rony Massoud', 'Jana Mahmoud', 'Rawad Jaber', 'Aldo Tannous', 'Rami Bou Tarrieh', 'Amjad Jaber', 'Taha Mabrouk', 'Tania Al Ahmadieh', 'Taleen Ghida', 'Amira Abi Dergham', 'Yasmina Azzam', 'Iyad Hatoum', 'Daniel Al Ghadban', 'Lilian Sarrayeddine', 'Natalie Alameddine', 'Nada Al Sayegh', 'Inas Bou Mjahed', 'Aya Shehayeb', 'Anji Abdel Khalek', 'Rami Riman', 'Jad Marroush', 'Ossama Al Sayegh', 'Rasha Tarabay', 'Karam Fayyad', 'Adonis Chaaban', 'Amer Al Kamand', 'Daniel Al Banna', 'Melissa Halime', 'Salah Radwan', 'Imad Al Awar', 'Lara Al Hakim', 'Nadine Kontar', 'Tiama Sariedeen', 'Majeed Al Danaf', 'Taimour Bouezzldine', 'Daniel Mhanna', 'Rawad Bou Tarieh', 'Alaa Nasseraldeen', 'Kareem Bou Saeed', 'Lea Abdel Khalek', 'Riham El Timani', 'Yamin Najim', 'Rana Abou Jaber', 'Rami Daou', 'Amjad Marrouch', 'Sacha Moukhaiber', 'Reine Jurdi', 'Bahaa Bou Ghader', 'Nadim Adnan', 'Tia Al Ghoush', 'Oussama Radwan', 'Karam Tarabay', 'Bilal Zahr', 'Ehab Abi Rafeh', 'Rida Abi Hana', 'Karam Adnan 1', 'Diana Abdelkhalek', 'Yasmine Al Banna', 'Sarjoon Chehayeb', 'Samah Sobh', 'Sara Shmeit', 'Massa Abdelkhalek', 'Bahaaedine Al Banna', 'Karim Gharzeddine', 'Alaa Abdelkhalek', 'Arwa Chehayeb', 'Vanessa Rayes', 'Salman Abi Jomaa', 'Majd Al Awar', 'Sabine Abou Ammar', 'Tatiana Sayegh', 'Jana Hilal', 'Adam Abo Brahim', 'Maher Sayegh', 'Lea Hdaife', 'Aline Nassreddine', 'Tatiana Kontar', 'Nassim Jurdy', 'Roy Abi Farraj', 'Rami Slika', 'Mira Slika', 'Wissam Abdelkhalek', 'Raghed Bashnak', 'Rinad Abo Karroum', 'Jad Makarem', 'Amjad Mkhaiber', 'Karam Adnan', 'Maya Diab', 'Leen Marroush'];
+const emts = ['Marwan Daou', 'Abdallah Azzam', 'Aya Hatoum', 'Issam Sayegh', 'Rayan Ghadban', 'Sabine Madi', 'David Nasseredine', 'Nizar Marouch', 'Nisreen Azzam', 'Suzanna Bou Khzam', 'Binan Abou Dergham', 'Samar Ajeeb', 'Imad Sayegh', 'Jawdat Maamar', 'Cesar Abdel Khalek', 'Lorena Abdel Khalek', 'Nourhanne Chehayeb', 'Cesar Obeid', 'Fouad Btadini', 'Pamela Hasrouty', 'Rony Bou Dakka', 'Sami Jaafar', 'Rayan Halimi', 'Rania Bou Rjeily', 'Hamad Abi Hana', 'Mireille Abdel Malak', 'Reem Fadi Jawhary', 'Lilian Jawhary', 'Rama Hassan', 'Joud Abi Hana', 'Lena Mhanna', 'Hadi Abilmona', 'Omar Mahmoud', 'Nagham Sayegh', 'Daniel Faysal', 'Amir Al Ali', 'Samih Barakat', 'Walid Hamzeh', 'Hassan Bou Hamdan', 'Daniel Nasseredine', 'Yasmine Bou Hamdan', 'Reem Adel Jawhary', 'Sayegh Sayegh', 'Joseph Feghali', 'Bassam Ghadban', 'Sara Sweid', 'Taymour Ghawi', 'Wael Fakih', 'Amir Kabalan', 'Sandra Al Kadi', 'Nur Mhanna', 'Majd Al Hakim', 'Ziad Abilmona', 'Dalia Al Achkar', 'Amir Moadad', 'Joelle Monzer', 'William Al Sayegh', 'Ramona Zeineddine', 'Rahme Hilal', 'Wissam Chaaban', 'Sara Azzam', 'Jad Al Moghrabi', 'Joelle Noureddine', 'Aseel Ghobar', 'Rony Massoud', 'Jana Mahmoud', 'Rawad Jaber', 'Aldo Tannous', 'Rami Bou Tarrieh', 'Amjad Jaber', 'Taha Mabrouk', 'Tania Al Ahmadieh', 'Taleen Ghida', 'Amira Abi Dergham', 'Yasmina Azzam', 'Iyad Hatoum', 'Daniel Al Ghadban', 'Lilian Sarrayeddine', 'Natalie Alameddine', 'Nada Al Sayegh', 'Inas Bou Mjahed', 'Aya Shehayeb', 'Anji Abdel Khalek', 'Rami Riman', 'Jad Marroush', 'Ossama Al Sayegh', 'Rasha Tarabay', 'Karam Fayyad', 'Adonis Chaaban', 'Amer Al Kamand', 'Daniel Al Banna', 'Melissa Halime', 'Salah Radwan', 'Imad Al Awar', 'Lara Al Hakim', 'Nadine Kontar', 'Tiama Sariedeen', 'Majeed Al Danaf', 'Taimour Bouezzldine', 'Daniel Mhanna', 'Rawad Bou Tarieh', 'Alaa Nasseraldeen', 'Kareem Bou Saeed', 'Lea Abdel Khalek', 'Riham El Timani', 'Yamin Najim', 'Rana Abou Jaber', 'Rami Daou', 'Amjad Marrouch', 'Sacha Moukhaiber', 'Reine Jurdi', 'Bahaa Bou Ghader', 'Nadim Adnan', 'Tia Al Ghoush', 'Oussama Radwan', 'Karam Tarabay', 'Bilal Zahr', 'Ehab Abi Rafeh', 'Rida Abi Hana', 'Karam Adnan 1', 'Diana Abdelkhalek', 'Yasmine Al Banna', 'Sarjoon Chehayeb', 'Samah Sobh', 'Sara Shmeit', 'Massa Abdelkhalek', 'Bahaaedine Al Banna', 'Karim Gharzeddine', 'Alaa Abdelkhalek', 'Arwa Chehayeb', 'Vanessa Rayes', 'Salman Abi Jomaa', 'Majd Al Awar', 'Sabine Abou Ammar', 'Tatiana Sayegh', 'Jana Hilal', 'Adam Abo Brahim', 'Maher Sayegh', 'Lea Hdaife', 'Aline Nassreddine', 'Tatiana Kontar', 'Nassim Jurdy', 'Roy Abi Farraj', 'Rami Slika', 'Mira Slika', 'Wissam Abdelkhalek', 'Raghed Bashnak', 'Rinad Abo Karroum', 'Jad Makarem', 'Amjad Mkhaiber', 'Karam Adnan', 'Maya Diab', 'Leen Marroush', 'Razan Banna', 'Hadi Zeitooni', 'Firas Abo Brahim', 'Julnar Mkhaiber', 'Hadi Abi Dargham', 'Nour Mahmoud', 'Jad Mghamis', 'Eyad AbdelKhalek', 'Maher Bou Najm', 'Rony Kontar', 'Logein Nasr', 'Roy Danaf', 'Karen Halabi'];
 const cars = ['Ambulance 676', 'Ambulance 677', 'Ambulance 678', 'Ambulance 679', 'Ambulance 680', 'Ambulance 640', 'Ambulance 645'];
-const shifts = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const shifts = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Day Shift'];
 
 const pages = {
     Medical: [
@@ -97,12 +97,6 @@ const pages = {
         { name: 'Oxygen Spare Bottle Large', type: 'checkbox', required: '1', displayRequired: '1' },
         { name: 'Oxygen Spare Bottle Small', type: 'checkbox', required: '1', displayRequired: '1' },
 
-        // SECTION: Rear Compartment Cabinets
-        { type: 'section', name: 'Rear Compartment Cabinets' },
-        { name: 'Electrical Suction', type: 'checkbox', required: '1', displayRequired: '1' },
-        { name: 'Suction Tubes', quantity: true, required: '4', displayRequired: '4 (Black - Blue - Green - Orange)' },
-        { name: 'Suction Connector', type: 'checkbox', required: '1', displayRequired: '1' },
-
         // SECTION: Lifting Immobilization and Splinting
         { type: 'section', name: 'Lifting Immobilization and Splinting' },
         { name: 'Vacuum Mattress', type: 'checkbox', required: '1', displayRequired: '1' },
@@ -124,6 +118,9 @@ const pages = {
 
         // SECTION: Compartments
         { type: 'section', name: 'Compartments' },
+        { name: 'Electrical Suction', type: 'checkbox', required: '1', displayRequired: '1' },
+        { name: 'Suction Tubes', quantity: true, required: '4', displayRequired: '4 (Black - Blue - Green - Orange)' },
+        { name: 'Suction Connector', type: 'checkbox', required: '1', displayRequired: '1' },
         { name: 'Disposable Blanket', quantity: true, required: '3', displayRequired: '3' },
         { name: 'Regular Blanket', quantity: true, required: '2', displayRequired: '2' },
         { name: 'Serum', type: 'checkbox', required: '1', displayRequired: '1' },
@@ -135,7 +132,6 @@ const pages = {
         // SECTION: AED Kit
         { type: 'section', name: 'AED Kit' },
         { name: 'AED', type: 'checkbox', required: '1', displayRequired: '1' },
-        { name: 'Razor', type: 'checkbox', required: '1', displayRequired: '1' },
         { name: 'AED Battery Level', type: 'slider', required: '100', displayRequired: '100%', min: 0, max: 100, step: 5 },
         { name: 'AED Patches', quantity: true, required: '2', displayRequired: '2' },
         { name: 'CPR Board', type: 'checkbox', required: '1', displayRequired: '1' },
@@ -265,7 +261,7 @@ const itemGuideText = {
     'Obstetric Kit': 'Seal unbroken. Contents listed on the outside, and anything carrying a date must be in date.',
     'Head Lamp': 'Charge must last a full shift. Both lights switch on and the straps are not stretched or torn.',
     'AED': 'Power it on and let the self-test run - it must report ready with no error. Check the pads and battery are in date.',
-    'Razor': 'Blades clean and free of rust, hinge tight, and it should open with one hand. Replace the blade as soon as it dulls.',
+
     'AED Battery Level': 'Indicator at 100%. Check the expiry printed on the battery and swap it if it is expired.',
     'CPR Board': 'Surface clean and still grips - not slick or cracked. All straps present and working.',
     'Descosept or Cleanisept Spray Bottle': 'Bottle sealed and not expired. The nozzle must still spray a fine mist.'
