@@ -444,9 +444,11 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function initDropdowns() {
-    ['emt', 'car', 'shift'].forEach(id => {
+    initEmtSearch();
+
+    ['car', 'shift'].forEach(id => {
         const select = document.getElementById(id);
-        const options = id === 'emt' ? emts : id === 'car' ? cars : shifts;
+        const options = id === 'car' ? cars : shifts;
         options.forEach(opt => {
             const option = document.createElement('option');
             option.value = option.text = opt;
@@ -460,6 +462,151 @@ function initDropdowns() {
                 renderPage(state.currentPage || 'Medical');
             }
         });
+    });
+}
+
+function initEmtSearch() {
+    const input = document.getElementById('emt');
+    const results = document.getElementById('emt-results');
+    if (!input || !results) return;
+
+    if (state.emt && !emts.includes(state.emt)) {
+        state.emt = '';
+        saveState();
+    }
+    input.value = state.emt || '';
+
+    const renderResults = (query) => {
+        const q = (query || '').trim().toLowerCase();
+        const score = (name) => {
+            const lower = name.toLowerCase();
+            if (lower.startsWith(q)) return 0;
+            if (lower.split(/\s+/).some(word => word.startsWith(q))) return 1;
+            return 2;
+        };
+        const matches = q
+            ? emts.filter(name => name.toLowerCase().includes(q)).sort((a, b) => score(a) - score(b))
+            : emts;
+
+        results.innerHTML = '';
+        if (matches.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'search-empty';
+            empty.textContent = 'No names found';
+            results.appendChild(empty);
+        } else {
+            matches.forEach(name => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'search-result';
+                option.dataset.name = name;
+                option.tabIndex = -1;
+                option.setAttribute('role', 'option');
+                option.textContent = name;
+                results.appendChild(option);
+            });
+        }
+        results.classList.add('open');
+        input.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeResults = () => {
+        results.classList.remove('open');
+        input.setAttribute('aria-expanded', 'false');
+    };
+
+    const selectName = (name) => {
+        input.value = name;
+        state.emt = name;
+        saveState();
+        input.focus();
+        closeResults();
+    };
+
+    const hasConfirmedName = () => !!state.emt && input.value.trim() === state.emt;
+
+    input.addEventListener('focus', () => {
+        if (hasConfirmedName()) input.select();
+        renderResults('');
+    });
+    input.addEventListener('click', () => {
+        if (hasConfirmedName()) {
+            input.select();
+            renderResults('');
+            return;
+        }
+        renderResults(input.value);
+    });
+    input.addEventListener('input', () => {
+        const value = input.value.trim();
+        const match = emts.find(n => n.toLowerCase() === value.toLowerCase());
+        state.emt = match || '';
+        saveState();
+        renderResults(input.value);
+    });
+    input.addEventListener('blur', () => {
+        const value = input.value.trim();
+        const match = emts.find(n => n.toLowerCase() === value.toLowerCase());
+        if (match) {
+            input.value = match;
+            state.emt = match;
+            saveState();
+        } else {
+            input.value = state.emt || '';
+        }
+    });
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeResults();
+            return;
+        }
+        if (!results.classList.contains('open')) return;
+        if (e.key === 'ArrowDown' || e.key === 'Enter') {
+            const first = results.querySelector('.search-result');
+            if (!first) return;
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                first.focus();
+            } else {
+                const typed = input.value.trim();
+                if (!typed) return;
+                e.preventDefault();
+                const exact = emts.find(n => n.toLowerCase() === typed.toLowerCase());
+                selectName(exact || first.dataset.name);
+            }
+        }
+    });
+
+    results.addEventListener('click', (e) => {
+        const option = e.target.closest('.search-result');
+        if (!option) return;
+        selectName(option.dataset.name);
+    });
+
+    results.addEventListener('keydown', (e) => {
+        const options = Array.from(results.querySelectorAll('.search-result'));
+        const index = options.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            options[Math.min(index + 1, options.length - 1)]?.focus();
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (index <= 0) input.focus();
+            else options[index - 1].focus();
+        } else if (e.key === 'Enter' && index >= 0) {
+            e.preventDefault();
+            selectName(options[index].dataset.name);
+        } else if (e.key === 'Escape') {
+            input.focus();
+            closeResults();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-label')) closeResults();
+    });
+    document.addEventListener('focusin', (e) => {
+        if (!e.target.closest('.search-label')) closeResults();
     });
 }
 
@@ -993,7 +1140,8 @@ function saveState() {
 
 function submitInitial() {
     if (isSubmitting) return;
-    state.emt = document.getElementById('emt').value;
+    const typedEmt = document.getElementById('emt').value.trim();
+    state.emt = emts.find(n => n.toLowerCase() === typedEmt.toLowerCase()) || '';
     state.car = document.getElementById('car').value;
     state.shift = document.getElementById('shift').value;
 
@@ -1346,14 +1494,22 @@ function showRestock() {
 
 function submitFinal() {
     if (isSubmitting) return;
+
+    const typedEmt = document.getElementById('emt').value.trim();
+    state.emt = emts.find(n => n.toLowerCase() === typedEmt.toLowerCase()) || '';
+    state.car = document.getElementById('car').value;
+    state.shift = document.getElementById('shift').value;
+
+    if (!state.emt || !state.car || !state.shift) {
+        alert('Please select EMT, Car, and Shift first!');
+        return;
+    }
+
     isSubmitting = true;
     lockButtons();
     showLoading('Submitting final restock...');
 
     const initialState = JSON.parse(localStorage.getItem('carInitialCheckupState')) || {};
-    state.emt = document.getElementById('emt').value;
-    state.car = document.getElementById('car').value;
-    state.shift = document.getElementById('shift').value;
 
     const validKeys = new Set();
     pageOrder.forEach(pageName => {
@@ -1460,9 +1616,14 @@ function newCheckup() {
     // UI RESET
     currentPageIndex = 0;
     const emtEl = document.getElementById('emt');
+    const emtResults = document.getElementById('emt-results');
     const carEl = document.getElementById('car');
     const shiftEl = document.getElementById('shift');
-    if (emtEl) emtEl.value = '';
+    if (emtEl) {
+        emtEl.value = '';
+        emtEl.setAttribute('aria-expanded', 'false');
+    }
+    if (emtResults) emtResults.classList.remove('open');
     if (carEl) carEl.value = '';
     if (shiftEl) shiftEl.value = '';
 

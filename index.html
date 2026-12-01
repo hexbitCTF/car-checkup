@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ambulance Checkup</title>
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
 </head>
 
 <body>
@@ -14,10 +14,13 @@
             <h1>🚑 Ambulance Checkup</h1>
             <p class="station-name">LRC Aley Station 602</p>
             <div class="dropdowns">
-                <label>EMT:
-                    <select id="emt">
-                        <option value="">Select EMT</option>
-                    </select>
+                <label class="search-label">EMT:
+                    <span class="search-select">
+                        <input type="text" id="emt" placeholder="Search EMT..." autocomplete="off"
+                            spellcheck="false" role="combobox" aria-autocomplete="list"
+                            aria-expanded="false" aria-controls="emt-results">
+                        <span id="emt-results" class="search-results" role="listbox"></span>
+                    </span>
                 </label>
                 <label>Car:
                     <select id="car">
@@ -105,7 +108,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=18"></script>
+    <script src="script.js?v=19"></script>
 </body>
 
 </html>
