@@ -476,6 +476,10 @@ function initEmtSearch() {
     }
     input.value = state.emt || '';
 
+    let allowOpen = true;
+    const searchField = input.closest('.search-field');
+    const isCoarsePointer = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
     const renderResults = (query) => {
         const q = (query || '').trim().toLowerCase();
         const score = (name) => {
@@ -516,20 +520,30 @@ function initEmtSearch() {
     };
 
     const selectName = (name) => {
+        allowOpen = false;
         input.value = name;
         state.emt = name;
         saveState();
-        input.focus();
         closeResults();
+        if (isCoarsePointer()) {
+            input.blur();
+        } else {
+            input.focus();
+        }
     };
 
     const hasConfirmedName = () => !!state.emt && input.value.trim() === state.emt;
 
+    searchField?.addEventListener('pointerdown', () => {
+        allowOpen = true;
+    });
     input.addEventListener('focus', () => {
         if (hasConfirmedName()) input.select();
+        if (!allowOpen) return;
         renderResults('');
     });
     input.addEventListener('click', () => {
+        if (!allowOpen) return;
         if (hasConfirmedName()) {
             input.select();
             renderResults('');
@@ -538,6 +552,7 @@ function initEmtSearch() {
         renderResults(input.value);
     });
     input.addEventListener('input', () => {
+        allowOpen = true;
         const value = input.value.trim();
         const match = emts.find(n => n.toLowerCase() === value.toLowerCase());
         state.emt = match || '';
@@ -556,11 +571,19 @@ function initEmtSearch() {
         }
     });
     input.addEventListener('keydown', (e) => {
+        allowOpen = true;
         if (e.key === 'Escape') {
             closeResults();
             return;
         }
-        if (!results.classList.contains('open')) return;
+        if (!results.classList.contains('open')) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                renderResults(hasConfirmedName() ? '' : input.value);
+                results.querySelector('.search-result')?.focus();
+            }
+            return;
+        }
         if (e.key === 'ArrowDown' || e.key === 'Enter') {
             const first = results.querySelector('.search-result');
             if (!first) return;
@@ -602,11 +625,19 @@ function initEmtSearch() {
         }
     });
 
+    const fieldText = searchField?.querySelector('.search-field-text');
+    fieldText?.addEventListener('click', () => {
+        input.focus();
+        if (!results.classList.contains('open')) {
+            renderResults(hasConfirmedName() ? '' : input.value);
+        }
+    });
+
     document.addEventListener('click', (e) => {
-        if (!e.target.closest('.search-label')) closeResults();
+        if (!e.target.closest('.search-field')) closeResults();
     });
     document.addEventListener('focusin', (e) => {
-        if (!e.target.closest('.search-label')) closeResults();
+        if (!e.target.closest('.search-field')) closeResults();
     });
 }
 

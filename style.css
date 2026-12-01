@@ -48,7 +48,8 @@ header h1 {
   flex-wrap: wrap;
 }
 
-.dropdowns label {
+.dropdowns label,
+.dropdowns .search-field {
   position: relative;
   z-index: 1;
   font-weight: 600;
@@ -58,8 +59,13 @@ header h1 {
   backdrop-filter: blur(10px);
 }
 
-.dropdowns label:focus-within {
+.dropdowns label:focus-within,
+.dropdowns .search-field:focus-within {
   z-index: 20;
+}
+
+.search-field-text {
+  cursor: pointer;
 }
 
 .dropdowns select {
